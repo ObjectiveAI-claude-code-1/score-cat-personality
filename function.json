@@ -1,0 +1,104 @@
+{
+  "type": "scalar.function",
+  "input_schema": {
+    "type": "object",
+    "description": "A single cat photo to score for individual personality expression",
+    "properties": {
+      "url": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "photographer": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "url"
+    ]
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "messages": {
+        "$starlark": "[\n  {\n    'role': 'user',\n    'content': [\n      {'type': 'image_url', 'image_url': {'url': input['url']}},\n      {'type': 'text', 'text': \"Looking at this cat photo, what distinctive, individual characteristics or personality traits unique to this specific cat does it reveal? What makes this cat's personality stand out as different from other cats?\"}\n    ]\n  }\n]"
+      },
+      "responses": [
+        {
+          "$starlark": "[{'type': 'text', 'text': \"This photo doesn't reveal much that's distinctive. It could be almost any generic cat—there's nothing particularly unique about this cat's personality or character shown here.\"}]"
+        },
+        {
+          "$starlark": "[{'type': 'text', 'text': \"The photo shows some distinctive traits. There are a few personality quirks or unique characteristics visible, though they're not overwhelmingly clear or memorable.\"}]"
+        },
+        {
+          "$starlark": "[{'type': 'text', 'text': \"This photo vividly captures distinctive personality traits unique to this individual cat. The personality and character are unmistakable—someone who knows this cat would immediately recognize these distinctive quirks and traits.\"}]"
+        }
+      ],
+      "output": {
+        "$starlark": "output['scores'][0] * 0 + output['scores'][1] * 0.5 + output['scores'][2] * 1.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": {
+        "$starlark": "[\n  {\n    'role': 'user',\n    'content': [\n      {'type': 'image_url', 'image_url': {'url': input['url']}},\n      {'type': 'text', 'text': \"Does this cat photo capture authentic emotion and genuine personality, or does it feel posed, staged, and artificial?\"}\n    ]\n  }\n]"
+      },
+      "responses": [
+        {
+          "$starlark": "[{'type': 'text', 'text': \"This photo feels staged and artificial. The cat's expression and posture appear posed or forced rather than capturing genuine, authentic emotion.\"}]"
+        },
+        {
+          "$starlark": "[{'type': 'text', 'text': \"The photo captures some authentic emotion mixed with moments that feel more posed. There's a balance between genuine personality moments and some artificial elements.\"}]"
+        },
+        {
+          "$starlark": "[{'type': 'text', 'text': \"This photo beautifully captures authentic emotion and genuine personality. The cat's emotional expression feels completely natural and unforced.\"}]"
+        }
+      ],
+      "output": {
+        "$starlark": "output['scores'][0] * 0 + output['scores'][1] * 0.5 + output['scores'][2] * 1.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": {
+        "$starlark": "[\n  {\n    'role': 'user',\n    'content': [\n      {'type': 'image_url', 'image_url': {'url': input['url']}},\n      {'type': 'text', 'text': \"How well does this photo capture the cat's natural, characteristic way of being and moving? Does it show the cat's typical behaviors, habits, and signature mannerisms?\"}\n    ]\n  }\n]"
+      },
+      "responses": [
+        {
+          "$starlark": "[{'type': 'text', 'text': \"This photo doesn't clearly show the cat's characteristic behavior or natural way of being. The behaviors and postures visible don't seem to reflect this cat's typical habits and signature mannerisms.\"}]"
+        },
+        {
+          "$starlark": "[{'type': 'text', 'text': \"The photo captures some of the cat's natural behavioral patterns, though they're only partially visible or somewhat ambiguous. Some characteristic behaviors are shown, but not comprehensively.\"}]"
+        },
+        {
+          "$starlark": "[{'type': 'text', 'text': \"This photo perfectly captures the cat's natural behavioral signature. Every detail—the posture, the way it moves, its characteristic habits and mannerisms—clearly reflects how this cat naturally exists and carries itself in the world.\"}]"
+        }
+      ],
+      "output": {
+        "$starlark": "output['scores'][0] * 0 + output['scores'][1] * 0.5 + output['scores'][2] * 1.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": {
+        "$starlark": "[\n  {\n    'role': 'user',\n    'content': [\n      {'type': 'image_url', 'image_url': {'url': input['url']}},\n      {'type': 'text', 'text': \"Looking at this photograph, to what degree does it help you understand and know this cat's individual personality and true nature? Does it create a sense of connection to who this cat is?\"}\n    ]\n  }\n]"
+      },
+      "responses": [
+        {
+          "$starlark": "[{'type': 'text', 'text': \"This photo doesn't help me understand this cat's personality or nature at all. I don't feel any real sense of connection to or understanding of who this cat is as an individual.\"}]"
+        },
+        {
+          "$starlark": "[{'type': 'text', 'text': \"The photo provides some insight into this cat's personality and nature. There's a modest sense of understanding and connection, though the cat's individual character isn't fully revealed.\"}]"
+        },
+        {
+          "$starlark": "[{'type': 'text', 'text': \"This photo creates a strong sense of knowing and understanding this cat's individual personality and true nature. I feel a genuine connection to who this cat is—I can sense their character, humor, and specific way of being in the world.\"}]"
+        }
+      ],
+      "output": {
+        "$starlark": "output['scores'][0] * 0 + output['scores'][1] * 0.5 + output['scores'][2] * 1.0"
+      }
+    }
+  ],
+  "description": "Evaluates cat photographs on a scale of 0 to 1, measuring how well the image reveals the distinctive personality and individual character of the specific cat depicted. Analyzes distinctiveness, emotional authenticity, behavioral signature, and relational presence to determine if the photo captures something genuinely unique about that cat's nature."
+}
